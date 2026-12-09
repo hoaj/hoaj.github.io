@@ -34,7 +34,7 @@
   <h1>hoaj</h1>
   <p class="muted">Small, fun sites and plugins for coding agents.</p>
 
-  <h2>Sites</h2>
+  <h2>Websites</h2>
   <a class="site" href="https://cph-events.hoaj.io">
     <h3>cph-events</h3>
     <p class="muted">Events and things to do in Copenhagen, on a map, with links to book them.</p>
@@ -46,8 +46,7 @@
     <span class="url">boligher.hoaj.io</span>
   </a>
 
-  <h2>Agent marketplace</h2>
-  <p>Plugins that let a coding agent use websites for you: rental homes, bond prices, deals, your YouSee subscription and more. Add the marketplace once, then install the plugins you want.</p>
+  <h2>AI agent plugins</h2>
   <dl>
     <dt>Claude Code</dt>
     <dd><div class="cmd"><code>/plugin marketplace add hoaj/agent-marketplace</code><button>Copy</button></div></dd>
@@ -56,7 +55,9 @@
     <dt>Codex</dt>
     <dd><div class="cmd"><code>codex plugin marketplace add hoaj/agent-marketplace</code><button>Copy</button></div></dd>
   </dl>
-  <p><a href="/agent-marketplace/">See every plugin and its install command →</a></p>
+  <p class="muted">Add the marketplace once, then install the plugins you want:</p>
+  <div id="plugins"><p class="muted">Loading…</p></div>
+  <p><a href="/agent-marketplace/">Install commands for each plugin and agent →</a></p>
 
   <footer class="muted">
     By <a href="https://github.com/hoaj">hoaj</a> on GitHub.
@@ -70,6 +71,20 @@
       setTimeout(() => (b.textContent = "Copy"), 1500);
     });
   }
+  // The catalog the marketplace page reads, so this list follows it.
+  fetch("/agent-marketplace/.claude-plugin/marketplace.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((m) => document.getElementById("plugins").replaceChildren(...m.plugins.map((p) => {
+      const repo = p.source.url.replace(/\.git$/, "");
+      const card = Object.assign(document.createElement("a"), { className: "site", href: repo });
+      card.append(
+        Object.assign(document.createElement("h3"), { textContent: p.name }),
+        Object.assign(document.createElement("p"), { className: "muted", textContent: p.description }),
+        Object.assign(document.createElement("span"), { className: "url", textContent: repo.replace("https://", "") }),
+      );
+      return card;
+    })))
+    .catch(() => document.getElementById("plugins").replaceChildren());
 </script>
 <!-- Cloudflare Web Analytics (cookieless) for every *.hoaj.io page -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61da34ccbf7548349f350077aaa6c5ab"}'></script>
