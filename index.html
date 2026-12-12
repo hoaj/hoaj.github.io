@@ -57,7 +57,7 @@
   </dl>
   <p class="muted">Add the marketplace once, then install the plugins you want:</p>
   <div id="plugins"><p class="muted">Loading…</p></div>
-  <p><a href="/agent-marketplace/">Install commands for each plugin and agent →</a></p>
+  <p><a href="https://hoaj.github.io/agent-marketplace/">Install commands for each plugin and agent →</a></p>
 
   <footer class="muted">
     By <a href="https://github.com/hoaj">hoaj</a> on GitHub.
@@ -72,7 +72,7 @@
     });
   }
   // The catalog the marketplace page reads, so this list follows it.
-  fetch("/agent-marketplace/.claude-plugin/marketplace.json")
+  fetch("https://hoaj.github.io/agent-marketplace/.claude-plugin/marketplace.json")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((m) => document.getElementById("plugins").replaceChildren(...m.plugins.map((p) => {
       const repo = p.source.url.replace(/\.git$/, "");
