@@ -13,7 +13,6 @@ DNS for `hoaj.io` is at One.com (registrar and nameservers).
 | `hoaj.io` | A / AAAA | GitHub Pages |
 | `www.hoaj.io` | CNAME | `hoaj.github.io` |
 | `boligher.hoaj.io` | CNAME + TXT `_railway-verify.boligher` | Railway, project `boligher`, service `web` |
-| `cph-events.hoaj.io` | CNAME + TXT `_railway-verify.cph-events` | Railway, project `cph-activities`, service `cph-activities` |
 | `oekonomi.hoaj.io` | CNAME + TXT `_railway-verify.oekonomi` | Railway, project `bankmcp`, service `privatoekonomi` (private: no card in `index.html`) |
 
 To add a site: `railway domain <name>.hoaj.io --service <service>` prints the CNAME and TXT records; add both in One.com's DNS panel for `hoaj.io`, then add a card to `index.html`.
